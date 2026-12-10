@@ -4,7 +4,7 @@ Tags: 3d model viewer, glb, gltf, augmented reality, woocommerce 3d
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,9 @@ Free support is available on the [WordPress.org support forum](https://wordpress
 11. Loading Options Addon (Edit 3D Model) — build a custom loading bar, percentage counter, or branded overlay for each individual 3D model
 
 == Changelog ==
+
+= 1.3.8 =
+* Fix old Links
 
 = 1.3.7 =
 * Compatibility: Tested with WordPress 7.2.

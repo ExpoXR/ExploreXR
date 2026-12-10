@@ -15,9 +15,9 @@ function explorexr_free_go_premium_page() {
         wp_die(esc_html__('Sorry, you are not allowed to access this page.', 'explorexr'));
     }
 
-    $pricing_url = 'https://digital.expoxr.de/';
-    $demo_url    = 'https://digital.expoxr.de/';
-    $docs_url    = 'https://digital.expoxr.de/';
+    $pricing_url = 'https://expoxr.com/explorexr/pricing/';
+    $demo_url    = 'https://expoxr.com/explorexr/demo/';
+    $docs_url    = 'https://expoxr.com/explorexr/documentation/';
     $logo_url    = EXPLOREXR_PLUGIN_URL . 'assets/img/logos/exploreXR-Logo.png';
 
     // Premium tier entitlements. Website coverage and annual EUR prices are
@@ -257,7 +257,7 @@ function explorexr_free_go_premium_page() {
                 <?php esc_html_e('Upgrade in two minutes. Your free models, settings, and shortcodes carry over automatically.', 'explorexr'); ?>
             </p>
             <a href="<?php echo esc_url($pricing_url); ?>" target="_blank" rel="noopener" class="button button-primary button-hero">
-                <?php esc_html_e('See pricing on digital.expoxr.de', 'explorexr'); ?>
+                <?php esc_html_e('See pricing on expoxr.com', 'explorexr'); ?>
             </a>
             &nbsp;
             <a href="<?php echo esc_url($docs_url); ?>" target="_blank" rel="noopener" class="button button-secondary button-hero">
