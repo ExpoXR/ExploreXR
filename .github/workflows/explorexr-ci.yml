@@ -322,12 +322,12 @@ jobs:
         run: |
           mkdir -p build/explorexr dist plugin-check-build
           rsync -a --exclude-from=explorexr/.distignore explorexr/ build/explorexr/
-          (cd build && zip -q -r ../dist/explorexr.1.3.7.zip explorexr)
-          unzip -q dist/explorexr.1.3.7.zip -d plugin-check-build
+          (cd build && zip -q -r ../dist/explorexr.1.3.8.zip explorexr)
+          unzip -q dist/explorexr.1.3.8.zip -d plugin-check-build
           test -f plugin-check-build/explorexr/explorexr.php
           test ! -e plugin-check-build/explorexr/.distignore
-          test "$(grep -c '^ \* Version: 1.3.7$' plugin-check-build/explorexr/explorexr.php)" = 1
-          test "$(grep -c '^Stable tag: 1.3.7$' plugin-check-build/explorexr/readme.txt)" = 1
+          test "$(grep -c '^ \* Version: 1.3.8$' plugin-check-build/explorexr/explorexr.php)" = 1
+          test "$(grep -c '^Stable tag: 1.3.8$' plugin-check-build/explorexr/readme.txt)" = 1
           test "$(grep -c '^Tested up to: 7.2$' plugin-check-build/explorexr/readme.txt)" = 1
           test -z "$(find plugin-check-build/explorexr -name '.*' -print -quit)"
           git diff --check
