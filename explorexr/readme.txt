@@ -2,9 +2,9 @@
 Contributors: expoxr
 Tags: 3d model viewer, glb, gltf, augmented reality, woocommerce 3d
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ ExploreXR Free gives you a clean, capable 3D viewer you can embed anywhere on yo
 * Drag-and-drop model upload through the WordPress admin
 * Conditional asset loading — scripts only enqueue on pages with a model shortcode
 * Nonce-protected admin actions and strict file upload validation
-* Full WordPress Coding Standards compliance, tested on WordPress 5.8 through 7.1
+* Full WordPress Coding Standards compliance, tested on WordPress 5.8 through 7.2
 
 **Choose Your Included Premium Addon:**
 
@@ -243,6 +243,15 @@ Free support is available on the [WordPress.org support forum](https://wordpress
 
 == Changelog ==
 
+= 1.3.7 =
+* Compatibility: Tested with WordPress 7.2.
+* Fixed: Prevented a fatal error when uploading a 3D model while the WordPress filesystem API was unavailable.
+* Fixed: Model archive and single URLs no longer require re-saving permalinks after activation.
+* Fixed: Excluded 3D models from the new WordPress 7.2 random content redirect.
+* Changed: Replaced the paintbrush admin menu and toolbar icon with a 3D model icon in the new WordPress 7.2 inline SVG style.
+* Quality: Removed debug log entries and viewer debug attributes that appeared whenever WP_DEBUG was enabled.
+* Quality: Removed unused script and stylesheet files from the plugin package.
+
 = 1.3.6 =
 * Fixed: Corrected Premium pricing to Personal (1 Website), Business (5 Websites), and Agency (25 Websites), each with Pro, Plus, and Ultra options.
 * Compatibility: Updated the ExploreXR block for the WordPress 7.1 iframed editor.
@@ -294,6 +303,9 @@ Free support is available on the [WordPress.org support forum](https://wordpress
 * Fixes GLB/GLTF/USDZ upload failures caused by PHP finfo MIME detection.
 
 == Upgrade Notice ==
+
+= 1.3.7 =
+WordPress 7.2 compatibility, a model upload fatal fix, and much quieter WP_DEBUG output. Update recommended for all users.
 
 = 1.3.6 =
 WordPress 7.1 block editor compatibility, admin asset isolation, and safer server add-on installation. Update recommended for all users.

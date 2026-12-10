@@ -67,11 +67,9 @@ add_action('add_attachment', function ($post_id) {
         
         if ($wp_filesystem && $wp_filesystem->move($file, $new_file)) {
             update_attached_file($post_id, $new_file);
-        } elseif (!$wp_filesystem) {
-            // Log error if WP_Filesystem is not available
-            if (function_exists('error_log') && explorexr_is_debug_enabled()) {
-                explorexr_log('ExploreXR: WP_Filesystem not available for file move operation', 'error');
-            }
+        } elseif (!$wp_filesystem && defined('WP_DEBUG') && WP_DEBUG) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Real failure, WP_DEBUG only
+            error_log('ExploreXR: WP_Filesystem not available for model file move');
         }
     }
 });

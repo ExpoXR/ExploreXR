@@ -516,16 +516,7 @@ function ExploreXR_edit_model_page() {
             
             // Annotations Addon - Save annotations data
             if (function_exists('explorexr_premium_annotations_addon_save_model_options')) {
-                if (defined('WP_DEBUG') && WP_DEBUG) {
-                    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional debug logging behind WP_DEBUG
-                    error_log('🔍 ExploreXR Edit Model: Calling annotation save function');
-                }
                 explorexr_premium_annotations_addon_save_model_options($model_id);
-            } else {
-                if (defined('WP_DEBUG') && WP_DEBUG) {
-                    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional debug logging behind WP_DEBUG
-                    error_log('🔍 ExploreXR Edit Model: Annotation save function not found');
-                }
             }
             
             // Loading Addon Settings

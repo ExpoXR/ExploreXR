@@ -194,35 +194,6 @@ function EXPLOREXR_build_model_attributes($model_id, $model_file, $alt_text, $wi
     // Standardized filter for all addons
     $attributes = apply_filters('explorexr_premium_model_viewer_attributes', $attributes, $model_id);
     
-    // Enhanced debug mode for frontend troubleshooting
-    if (defined('WP_DEBUG') && WP_DEBUG) {
-        // Add debug config to frontend
-        $debug_config = array(
-            'model_id' => $model_id,
-            'post_type' => get_post_type($model_id),
-            'filter_count' => count($attributes),
-            'has_animation' => isset($attributes['animation-name']) || isset($attributes['data-animation-name']),
-            'has_pp' => isset($attributes['data-pp-enabled']),
-            'active_addons' => array()
-        );
-        
-        // Detect which add-ons injected attributes
-        foreach ($attributes as $key => $value) {
-            if (strpos($key, 'animation') !== false || strpos($key, 'data-animation') !== false) {
-                $debug_config['active_addons']['animation'] = true;
-            }
-            if (strpos($key, 'data-pp-') !== false) {
-                $debug_config['active_addons']['post_processing'] = true;
-            }
-            if (strpos($key, 'data-annotations') !== false) {
-                $debug_config['active_addons']['annotations'] = true;
-            }
-        }
-        
-        $attributes['data-debug-mode'] = 'true';
-        $attributes['data-debug-config'] = esc_attr(wp_json_encode($debug_config));
-    }
-    
     return $attributes;
 }
 

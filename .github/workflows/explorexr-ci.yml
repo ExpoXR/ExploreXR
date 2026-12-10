@@ -47,10 +47,10 @@ jobs:
       matrix:
         wordpress_image:
           - wordpress:5.8-php7.4-apache
-          - wordpress:7.1.0-php8.2-apache
-          - wordpress:7.1.0-php8.3-apache
-          - wordpress:7.1.0-php8.4-apache
-          - wordpress:7.1.0-php8.5-apache
+          - wordpress:7.2.0-php8.2-apache
+          - wordpress:7.2.0-php8.3-apache
+          - wordpress:7.2.0-php8.4-apache
+          - wordpress:7.2.0-php8.5-apache
     services:
       mysql:
         image: mysql:8.0
@@ -206,14 +206,14 @@ jobs:
           --health-retries=10
     steps:
       - uses: actions/checkout@v4
-      - name: Start WordPress 7.1 on PHP 8.4
+      - name: Start WordPress 7.2 on PHP 8.4
         run: |
           docker run --detach --name explorexr-addon-wp --network host \
             --env WORDPRESS_DB_HOST=127.0.0.1:3306 \
             --env WORDPRESS_DB_USER=wordpress \
             --env WORDPRESS_DB_PASSWORD=wordpress \
             --env WORDPRESS_DB_NAME=wordpress \
-            wordpress:7.1.0-php8.4-apache
+            wordpress:7.2.0-php8.4-apache
           for attempt in $(seq 1 30); do
             curl --silent --fail http://127.0.0.1/ >/dev/null && break
             sleep 2
@@ -322,13 +322,13 @@ jobs:
         run: |
           mkdir -p build/explorexr dist plugin-check-build
           rsync -a --exclude-from=explorexr/.distignore explorexr/ build/explorexr/
-          (cd build && zip -q -r ../dist/explorexr.1.3.6.zip explorexr)
-          unzip -q dist/explorexr.1.3.6.zip -d plugin-check-build
+          (cd build && zip -q -r ../dist/explorexr.1.3.7.zip explorexr)
+          unzip -q dist/explorexr.1.3.7.zip -d plugin-check-build
           test -f plugin-check-build/explorexr/explorexr.php
           test ! -e plugin-check-build/explorexr/.distignore
-          test "$(grep -c '^ \* Version: 1.3.6$' plugin-check-build/explorexr/explorexr.php)" = 1
-          test "$(grep -c '^Stable tag: 1.3.6$' plugin-check-build/explorexr/readme.txt)" = 1
-          test "$(grep -c '^Tested up to: 7.1$' plugin-check-build/explorexr/readme.txt)" = 1
+          test "$(grep -c '^ \* Version: 1.3.7$' plugin-check-build/explorexr/explorexr.php)" = 1
+          test "$(grep -c '^Stable tag: 1.3.7$' plugin-check-build/explorexr/readme.txt)" = 1
+          test "$(grep -c '^Tested up to: 7.2$' plugin-check-build/explorexr/readme.txt)" = 1
           test -z "$(find plugin-check-build/explorexr -name '.*' -print -quit)"
           git diff --check
       - name: Plugin Check staged release ZIP

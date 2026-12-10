@@ -28,7 +28,7 @@ if (!function_exists('explorexr_get_loading_options')) {
 
 // Define version fallback if EXPLOREXR_VERSION is not defined
 if (!defined('EXPLOREXR_VERSION')) {
-    define('EXPLOREXR_VERSION', '1.3.6');
+    define('EXPLOREXR_VERSION', '1.3.7');
 }
 
 // Per-model poster hints must run before the shared setup guard.

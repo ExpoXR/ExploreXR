@@ -28,6 +28,9 @@ if (!class_exists('ExploreXR_Post_Types')) {
             ],
             'public' => true,
             'has_archive' => true,
+            // WordPress 7.2+: keep models out of the /random/ redirect.
+            // Ignored by older WordPress versions.
+            'randomable' => false,
             'supports' => ['title'], // Only support title, remove editor and thumbnail
             'menu_icon' => 'dashicons-format-gallery',
             'show_in_menu' => false, // Hide from admin menu

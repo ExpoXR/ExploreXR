@@ -23,7 +23,7 @@ function explorexr_register_admin_menu() {
         'manage_options',
         'explorexr',
         'explorexr_dashboard_page',
-        'dashicons-admin-customizer',
+        explorexr_free_admin_icon(),
         75
     );
 

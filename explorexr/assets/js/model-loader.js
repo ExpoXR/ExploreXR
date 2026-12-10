@@ -90,13 +90,6 @@
     function onModelLoad(event) {
         const modelViewer = event.target;
         
-        // Get model info once loaded
-        const modelUrl = modelViewer.getAttribute('src');
-        
-        // Only log if debug mode is enabled
-        if (window.exploreXRDebug && window.exploreXRDebug.enabled) {
-        }
-        
         // Check if this model has available animations
         checkAndSetupAnimations(modelViewer);
     }    /**
@@ -245,10 +238,6 @@
         
         // Check if the model has animations
         if (modelViewer.availableAnimations && modelViewer.availableAnimations.length > 0) {
-            // Log animation availability for debugging (only if debug mode is enabled)
-            if (window.exploreXRDebug && window.exploreXRDebug.enabled) {
-            }
-            
             // Note: Animation controls are available in ExploreXR Premium
             // The free version provides basic model viewing only
             
@@ -330,17 +319,6 @@
             logger.log('▶️  Autoplay:', model.hasAttribute('autoplay') ? 'YES' : 'NO');
             logger.log('🔁 Loop:', model.hasAttribute('loop') ? 'YES' : 'NO');
             
-            // Debug config
-            const debugConfig = model.getAttribute('data-debug-config');
-            if (debugConfig) {
-                try {
-                    const config = JSON.parse(debugConfig);
-                    logger.log('🐛 Debug Config:', config);
-                } catch (e) {
-                    logger.warn('⚠️  Debug config parse error:', e);
-                }
-            }
-            
             // Animation attributes
             const animAttrs = {};
             Array.from(model.attributes).forEach(attr => {
@@ -376,7 +354,6 @@
         logger.log('  - Check if animation-name matches availableAnimations');
         logger.log('  - Verify autoplay/loop are boolean attributes (no value)');
         logger.log('  - Ensure data-pp-enabled="true" if using post-processing');
-        logger.log('  - Use WP_DEBUG to see data-debug-config details');
     };
     
     // Auto-run inspector when debug mode is explicitly requested via URL param.

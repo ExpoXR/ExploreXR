@@ -3,7 +3,7 @@
  * Plugin Name: ExploreXR
  * Plugin URI: https://expoxr.com/explorexr/
  * Description: Free 3D model viewer for WordPress. Embed glTF/GLB/USDZ models with Google's <model-viewer>. Supports a single addon from a curated list. Upgrade to Premium for advanced features.
- * Version: 1.3.6
+ * Version: 1.3.7
  * Author: Ayal Othman
  * Author URI: https://expoxr.com
  * Text Domain: explorexr
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 // Plugin constants. Free plugin defines both the canonical EXPLOREXR_* names
 // and the EXPLOREXR_PREMIUM_* aliases so addons and shared code that reference
 // either set of constants keep working unchanged.
-define('EXPLOREXR_VERSION', '1.3.6');
+define('EXPLOREXR_VERSION', '1.3.7');
 define('EXPLOREXR_PLUGIN_FILE', __FILE__);
 define('EXPLOREXR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('EXPLOREXR_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -213,6 +213,56 @@ add_action('fl_builder_before_render_shortcodes', 'explorexr_free_register_front
 add_action('et_builder_ready', 'explorexr_free_register_frontend_assets');
 
 /**
+ * Whether this WordPress version renders namespaced inline SVG icons in the
+ * admin menu and admin bar. The icon API landed in 7.1, but menu and admin bar
+ * rendering only uses it from 7.2.
+ *
+ * @return bool
+ */
+function explorexr_free_supports_svg_icons() {
+    return function_exists('wp_register_icon') && is_wp_version_compatible('7.2');
+}
+
+/**
+ * Register the ExploreXR 3D model icon with the WordPress 7.2+ icon API.
+ *
+ * Drawn in core's own icon style (24x24, no fill, stroked with currentColor)
+ * so it inherits the admin color scheme exactly like core's SVG icons.
+ */
+function explorexr_free_register_admin_icon() {
+    if (!explorexr_free_supports_svg_icons()) {
+        return;
+    }
+
+    wp_register_icon_collection('explorexr', array(
+        'label'  => __('ExploreXR', 'explorexr'),
+        'public' => false,
+    ));
+
+    wp_register_icon('explorexr/model-3d', array(
+        'label'   => __('3D model', 'explorexr'),
+        'content' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: none" stroke="currentColor" stroke-width="1.5">'
+            . '<path d="M12 3.5L19.5 7.75V16.25L12 20.5L4.5 16.25V7.75Z" />'
+            . '<path d="M4.5 7.75L12 12L19.5 7.75M12 12V20.5" />'
+            . '</svg>',
+    ));
+}
+add_action('init', 'explorexr_free_register_admin_icon');
+
+/**
+ * Icon for the ExploreXR admin menu and admin bar node.
+ *
+ * @return string Namespaced icon name on WordPress 7.2+, else a Dashicon class.
+ */
+function explorexr_free_admin_icon() {
+    if (explorexr_free_supports_svg_icons() && '' !== wp_get_icon('explorexr/model-3d')) {
+        return 'explorexr/model-3d';
+    }
+
+    return 'dashicons-products';
+}
+
+/**
  * Main plugin initialization.
  */
 function explorexr_free_init() {
@@ -346,10 +396,10 @@ add_action('admin_enqueue_scripts', 'explorexr_free_admin_enqueue_scripts');
  * Plugin activation.
  */
 function explorexr_free_activate() {
-    if (function_exists('explorexr_register_post_types')) {
-        explorexr_register_post_types();
-    }
-    flush_rewrite_rules();
+    // The model CPT registers on `init`, which has not run during activation,
+    // so flushing here would rebuild rules without it. Dropping the stored
+    // rules makes WordPress rebuild them on the next request instead.
+    delete_option('rewrite_rules');
     update_option('explorexr_version', EXPLOREXR_VERSION);
     // Model uploads need the dedicated dir to exist before the file handler
     // can write to it. wp_mkdir_p is a no-op if the path is already there.
@@ -386,6 +436,6 @@ add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'explorexr_free_p
  * Plugin deactivation.
  */
 function explorexr_free_deactivate() {
-    flush_rewrite_rules();
+    delete_option('rewrite_rules');
 }
 register_deactivation_hook(__FILE__, 'explorexr_free_deactivate');

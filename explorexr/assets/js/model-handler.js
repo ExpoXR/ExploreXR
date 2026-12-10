@@ -32,13 +32,13 @@
      */
     function initExploreXR() {
         // Get debug settings from global variable set by WordPress
-        if (typeof exploreXRDebug !== 'undefined') {
-            debugMode = exploreXRDebug.enabled || false;
-            debugAR = exploreXRDebug.ar || false;
-            debugCamera = exploreXRDebug.camera || false;
-            debugAnimations = exploreXRDebug.animations || false;
-            debugAnnotations = exploreXRDebug.annotations || false;
-            debugLoading = exploreXRDebug.loading || false;
+        if (typeof window.explorexrDebug !== 'undefined') {
+            debugMode = window.explorexrDebug.enabled || false;
+            debugAR = window.explorexrDebug.ar || false;
+            debugCamera = window.explorexrDebug.camera || false;
+            debugAnimations = window.explorexrDebug.animations || false;
+            debugAnnotations = window.explorexrDebug.annotations || false;
+            debugLoading = window.explorexrDebug.loading || false;
         }
         
         // Log plugin initialization if debug mode is enabled
@@ -121,7 +121,7 @@
                 ExploreXRLogger.warn(`ExploreXR Info: Model #${index + 1} (${modelViewer.id}) encountered an issue:`, errorType, errorDetails);
             }
             
-            // Use the error handler from model-viewer-error-handler.js if available
+            // Use a friendly-message helper if an addon provides one
             if (typeof getUserFriendlyModelError === 'function') {
                 const friendlyMessage = getUserFriendlyModelError(errorType, errorDetails);
                 if (typeof ExploreXRLogger !== 'undefined') {
